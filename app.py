@@ -64,8 +64,8 @@ def cmd():
 def xss():
     # VULNERABILITY: Cross-Site Scripting - unsanitized user input in template
     name = request.args.get('name', '')
-    template = f'<h1>Hello, {name}!</h1><p>Welcome to our site.</p>'
-    return render_template_string(template)
+    template = '<h1>Hello, {{ name }}!</h1><p>Welcome to our site.</p>'
+    return render_template_string(template, name=name)
 
 @app.route('/traverse')
 def traverse():
