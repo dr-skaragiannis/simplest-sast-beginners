@@ -5,6 +5,7 @@ Contains multiple security vulnerabilities for detection by SAST tools.
 """
 
 import os
+import subprocess
 import sqlite3
 import pickle
 import hashlib
@@ -57,7 +58,7 @@ def sqli():
 def cmd():
     # VULNERABILITY: Command Injection - unsanitized input passed to os.system
     filename = request.args.get('file', '')
-    output = os.popen(f'ls -la {filename}').read()
+    output = subprocess.run(['ls', '-la', '--', filename], capture_output=True, text=True).stdout
     return f'Command output: <pre>{output}</pre>'
 
 @app.route('/xss')
